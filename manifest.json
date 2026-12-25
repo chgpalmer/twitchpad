@@ -1,0 +1,45 @@
+{
+  "manifest_version": 3,
+  "name": "twitchpad",
+  "version": "0.2.0",
+  "description": "Play Twitch Plays Zelda (twitchplays_zeldagames) with a controller or on-screen controls: what you do is timed and typed into chat as the channel's commands.",
+  "permissions": [
+    "storage",
+    "sidePanel",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "twitchpad"
+  },
+  "side_panel": {
+    "default_path": "panel/panel.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.twitch.tv/*"
+      ],
+      "js": [
+        "core/lang.js",
+        "core/bot.js",
+        "core/compile.js",
+        "core/batcher.js",
+        "core/sticks.js",
+        "core/pad.js",
+        "core/commands.js",
+        "core/check.js",
+        "core/paced.js",
+        "core/settings.js",
+        "src/chatbox.js",
+        "src/main.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "host_permissions": [
+    "https://www.twitch.tv/*"
+  ]
+}

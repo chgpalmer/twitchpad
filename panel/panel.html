@@ -1,0 +1,46 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>twitchpad</title>
+<link rel="stylesheet" href="panel.css"></head>
+<body>
+<div class="p">
+  <div class="hd"><b>twitchpad</b><span class="grow"></span><span class="split"><button class="keysb" title="change the keyboard's keys, on the pad below">⚙</button><button class="conn kbd">keyboard</button></span><button class="conn ctl">controller</button><button class="helpb" title="cheatsheet">?</button></div>
+  <div class="toprow"><button class="play">▶ Play</button></div>
+  <div class="bindbar" hidden><span class="bt"></span><span class="grow"></span><button class="breset" title="back to the default keys">reset</button><button class="bdone">done</button></div>
+  <div class="away">Open <a href="https://www.twitch.tv/twitchplays_zeldagames" target="_blank">twitch.tv/twitchplays_zeldagames</a> to play.</div>
+  <div class="notice"></div>
+  <canvas></canvas>
+  <div class="sh"><span><button data-in="ZL">ZL</button><button data-in="L">L</button></span><span><button data-in="select" title="− (select)">−</button><button data-in="start" title="+ (start)">+</button></span><span><button data-in="R">R</button><button data-in="ZR">ZR</button></span></div>
+  <div class="pad">
+    <div class="cross"><span></span><button data-in="upD" title="D-pad up">▲</button><span></span><button data-in="leftD" title="D-pad left">◀</button><span></span><button data-in="rightD" title="D-pad right">▶</button><span></span><button data-in="downD" title="D-pad down">▼</button><span></span></div>
+    <button class="stopb" data-key="stop" title="stop now: let go of everything held (everyone's holds) and drop what is queued">stop</button>
+    <div class="cross"><span></span><button data-in="X">X</button><span></span><button data-in="Y">Y</button><span></span><button data-in="A">A</button><span></span><button data-in="B">B</button><span></span></div>
+  </div>
+  <div class="cmdline nextrow"><span class="next"></span></div>
+  <div class="sect"><div class="fh dim">saved commands</div>
+    <div class="pick"><input class="find" placeholder="find  ⌃F" spellcheck="false"><div class="dds"></div></div>
+    <div class="recent"></div></div>
+  <div class="menu" hidden></div>
+  <div class="pop" hidden></div>
+</div>
+<div class="foot"><div class="fh dim row"><span>history</span><span class="grow"></span><span class="delay"></span><button class="hclear" title="clear the history">clear</button></div><div class="hrows"></div>
+  <div class="seq">
+    <div class="boxrow"><div class="boxwrap"><div class="hl" aria-hidden="true"></div><textarea class="box" rows="1" spellcheck="false" placeholder="a sequence, or chat"></textarea></div>
+      <div class="boxbtns"><button class="sendb">Send</button><button class="save">☆ Save</button><button class="clear" title="empty the box">clear</button></div></div>
+    <div class="row seqbar"><span class="info"><span class="editing"></span><span class="check dim"></span><span class="matches dim"></span></span></div>
+    <div class="row naming" hidden><input class="name" placeholder="name"><button class="nameok">Save</button><button class="nameasnew" title="keep the one you edited and save this as another">new</button><button class="namecancel">✕</button></div>
+  </div>
+</div>
+<script src="../core/lang.js"></script>
+<script src="../core/bot.js"></script>
+<script src="../core/compile.js"></script>
+<script src="../core/sticks.js"></script>
+<script src="../core/pad.js"></script>
+<script src="../core/commands.js"></script>
+<script src="../core/check.js"></script>
+<script src="../core/complete.js"></script>
+<script src="../core/expand.js"></script>
+<script src="../core/settings.js"></script>
+<script src="keys.js"></script>
+<script src="completer.js"></script>
+<script src="panel.js"></script>
+</body></html>
