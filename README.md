@@ -4,6 +4,8 @@ Play [Twitch Plays Zelda](https://www.twitch.tv/twitchplays_zeldagames) from a c
 browser's side panel. What you play is timed, turned into the channel's chat commands (`hup w4 w3 tup a`) and typed
 into Twitch's chat box as you. No login or keys: it uses the chat you're signed in to.
 
+<img src="docs/panel.png" alt="The twitchpad side panel: sticks, buttons, saved commands, history and the sequence box" width="360">
+
 ## Install (desktop Edge or Chrome)
 
 1. `edge://extensions` (or `chrome://extensions`): turn on **Developer mode**, **Load unpacked**, pick this folder.
