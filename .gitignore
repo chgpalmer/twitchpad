@@ -1,0 +1,4 @@
+.DS_Store
+# local logs from earlier tools
+*.log
+*.out
