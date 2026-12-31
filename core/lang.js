@@ -1,4 +1,6 @@
-// The channel's command language as it DOCUMENTS it (twitchplays_zeldagames: !commands, !variations, !waiting, !duration),
+// The command language of Null Reality's Twitch Plays Controller Hub bot (nullreality.com; source of its v1.5 at
+// github.com/VexEverdaunt/TwitchPlaysControllerHub) as
+// twitchplays_zeldagames DOCUMENTS it (!commands, !variations, !waiting, !duration),
 // and set helpers. Only what the channel says belongs here; what was measured or guessed is in core/setups.js.
 (function (TP) {
   const inputs = ["up", "down", "left", "right", "upC", "leftC", "rightC", "downC", "C",

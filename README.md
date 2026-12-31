@@ -1,6 +1,10 @@
 # twitchpad
 
-Sidebar browser extension for twitchplays_zelda, adding quality-of-life features for manually typed commands, plus a controller mode that converts your inputs live into commands.
+Sidebar browser extension for twitch plays channels, adding quality-of-life features for manually typed commands, plus a controller mode that converts your inputs live into commands.
+
+Generates commands compatible with [Null Reality TwitchPlaysControllerHub](https://nullreality.com/#work) (also on [GitHub](https://github.com/VexEverdaunt/TwitchPlaysControllerHub)), which use the command format from [profiles/twitch-plays.txt](profiles/twitch-plays.txt), used by:
+- https://twitch.tv/twitchplays_zeldagames
+- https://twitch.tv/twitchchat_gaming
 
 ## Install (desktop Edge or Chrome)
 

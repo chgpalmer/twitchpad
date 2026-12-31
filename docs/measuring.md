@@ -2,7 +2,8 @@
 
 twitchpad separates what the channel **documents** (`!commands`, `!duration`, `!waiting`: in `core/lang.js`) from what
 was **measured, read elsewhere or guessed** (`core/setups.js`, each fact marked with where it came from). Each **setup**
-is one game the streamer has set up; the active one is Ocarina of Time on Null Reality's Twitch Plays Controller Hub,
+is one game the streamer has set up; the active one is Ocarina of Time on Null Reality's [Twitch Plays Controller Hub](https://nullreality.com/#work)
+(source of its v1.5 on [GitHub](https://github.com/VexEverdaunt/TwitchPlaysControllerHub); the channel runs v1.5.3),
 December 2026. When the streamer sets up another game or updates the bot, measure again and add a setup. It takes one
 recording.
 

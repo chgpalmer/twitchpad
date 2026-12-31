@@ -1,4 +1,5 @@
-// A local stand-in for the channel's bot (Null Reality's Twitch Plays Controller Hub): what a chat message does to the
+// A local stand-in for the bot (Null Reality's Twitch Plays Controller Hub: nullreality.com; source of its v1.5 at
+// github.com/VexEverdaunt/TwitchPlaysControllerHub): what a chat message does to the
 // controller, over time, in the times the channel lists (core/duration.js has the bot's real times). Where each rule
 // comes from: DOCUMENTED by the channel: holds (h) last until let go, stop lets go of everything. Read in the bot's
 // PUBLIC SOURCE (an older version than the one running): words run back to back, any press of a held input lets it go,

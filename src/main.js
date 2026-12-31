@@ -1,7 +1,8 @@
 // The Twitch tab: read the pad ~120 times a second, add what the side panel sends (its on-screen controls, and the pad as it
 // reads it while it has focus), batch, pace, and send (live: typed into the chat box). The side panel is the remote
 // control: it connects to this tab, gets its state ~30 times a second and sends input and commands. Closing the panel
-// while live stops live. Only on the channels in settings; leaving one drops everything queued.
+// while live stops live. Any channel page can be played (the bot is the channel's: a word it doesn't know does nothing);
+// leaving the channel (Twitch changes pages without reloading) stops playing and drops everything queued.
 (function (TP) {
   // A newer copy of twitchpad injected into this page (the extension was reloaded or updated) takes over: the older one stops.
   if (globalThis.__twitchpadStop) globalThis.__twitchpadStop();
@@ -17,12 +18,13 @@
     if (line.startsWith("✗") || line.startsWith("✓")) notice = { line, t: Date.now() / 1000 };
   };
   const channel = () => (location.pathname.split("/")[1] || "").toLowerCase();
-  const here = () => s.channels.includes(channel());
+  let at = channel();   // the channel this page is on; another one is a new start
+  const here = () => at !== "";
 
   let live = false;   // playing: typed into chat
   // Playing survives this copy being replaced (the extension reloaded or updated): the new copy carries on, no second !play.
-  const remember = (on) => { try { if (on) sessionStorage.setItem("twitchpad-live", "1"); else sessionStorage.removeItem("twitchpad-live"); } catch {} };
-  try { live = sessionStorage.getItem("twitchpad-live") === "1"; } catch {}
+  const remember = (on) => { try { if (on) sessionStorage.setItem("twitchpad-live", at); else sessionStorage.removeItem("twitchpad-live"); } catch {} };
+  try { live = !!at && sessionStorage.getItem("twitchpad-live") === at; } catch {}
   // A !play that didn't get through: not playing after all (else the panel says playing while the bot ignores you).
   const playFailed = (text) => () => { if (live && TP.playWord(text.replace(/\u034f/g, " ")) === "play") { live = false; remember(false); toggles.clear(); paced.clear(); labels = []; batcher.reset(); } };
   let history = [], historyVersion = 0;  // the last 30 messages, sent or not: {text, sent, label, typed}
@@ -88,7 +90,7 @@
     },
   };
 
-  // the side panel connects to this tab (only while it is on the channel)
+  // the side panel connects to this tab (only while it is on a channel)
   const NONE = { held: [], raw: [0, 0, 0, 0], pad: null };
   let port = null, fromPanel = NONE, sentHistory = -1;
   globalThis.chrome?.runtime?.onConnect?.addListener((p) => {
@@ -110,6 +112,11 @@
   let homeWas = false, padName = "", lastShow = 0;
   function tick() {
     if (orphaned()) { globalThis.__twitchpadStop(); return; }
+    if (channel() !== at) {   // moved to another channel (or off one): not playing there
+      if (live || paced.pending()) { live = false; remember(false); paced.clearAll(); batcher.reset(); }
+      if (port) { port.disconnect(); port = null; fromPanel = NONE; }
+      at = channel();
+    }
     if (!here()) {
       if (live || paced.pending()) { live = false; remember(false); paced.clearAll(); batcher.reset(); }
       if (port) { port.disconnect(); port = null; fromPanel = NONE; }

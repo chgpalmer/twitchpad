@@ -16,7 +16,7 @@
   };
 
   const SETUPS = {
-    // Ocarina of Time on Null Reality's Twitch Plays Controller Hub v1.5.3, December 2026.
+    // Ocarina of Time on twitchplays_zeldagames, Null Reality's Twitch Plays Controller Hub v1.5.3, December 2026.
     "oot-2026-12": {
       ...DOCUMENTED, name: "oot-2026-12",
       // MEASURED 27 Dec 2026 on stream recordings, jump to jump: 17 sections (test/duration.test.js), about ±0.05 s (a
